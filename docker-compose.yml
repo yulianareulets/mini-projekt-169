@@ -1,0 +1,11 @@
+version: '3.8'
+services:
+  webserver:
+    build: .
+    container_name: mein-webserver
+    ports:
+      - "8080:80"
+    volumes:
+      - ./website:/usr/share/nginx/html
+      - ./logs:/var/log/nginx
+    restart: unless-stopped
