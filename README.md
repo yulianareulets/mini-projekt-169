@@ -17,3 +17,7 @@
 ## So starten
 ```bash
 docker-compose up -d --build
+
+Website: http://localhost:8080
+
+Abgabe: 18. März 2026
