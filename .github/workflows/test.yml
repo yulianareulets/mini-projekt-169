@@ -1,0 +1,12 @@
+name: Test
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  webserver:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose up -d --build
+      - name: Website must respond
+        run: curl --fail --retry 10 --retry-delay 1 --retry-all-errors http://localhost:8080 | grep "Welcome"
